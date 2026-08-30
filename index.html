@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evolución de los dispositivos móviles | 1950–2028</title>
+<style>
+:root{
+  --bg:#07111f;--panel:#0d1b2d;--panel2:#12243b;--text:#eef6ff;--muted:#9db2c9;
+  --cyan:#52d9ff;--violet:#9b7bff;--green:#55e6a5;--orange:#ffbd69;--red:#ff6b8b;
+  --line:rgba(82,217,255,.28);--shadow:0 22px 60px rgba(0,0,0,.28)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);
+  background:
+    radial-gradient(circle at 12% 10%,rgba(82,217,255,.12),transparent 28%),
+    radial-gradient(circle at 88% 20%,rgba(155,123,255,.13),transparent 28%),
+    linear-gradient(180deg,#06101c,#07111f 45%,#050d17);
+  min-height:100vh;overflow-x:hidden
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:34px 34px
+}
+.hero{min-height:86vh;display:grid;place-items:center;padding:70px 20px 40px;position:relative}
+.hero-inner{max-width:1100px;text-align:center}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:8px 13px;border:1px solid rgba(82,217,255,.35);
+ border-radius:999px;background:rgba(82,217,255,.08);color:#bcefff;font-weight:700;font-size:.86rem}
+h1{font-size:clamp(2.6rem,7vw,6.7rem);line-height:.92;margin:24px 0 18px;letter-spacing:-.055em}
+.grad{background:linear-gradient(90deg,var(--cyan),#fff 45%,#b9a7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:780px;margin:auto;color:var(--muted);font-size:clamp(1rem,2vw,1.25rem);line-height:1.7}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stat{background:rgba(13,27,45,.7);border:1px solid rgba(255,255,255,.08);padding:12px 18px;border-radius:16px;backdrop-filter:blur(8px)}
+.stat strong{display:block;font-size:1.35rem}.stat span{font-size:.78rem;color:var(--muted)}
+.scrollhint{margin-top:38px;color:var(--muted);font-size:.9rem;animation:bob 1.8s infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+.controls{
+ position:sticky;top:0;z-index:20;background:rgba(6,16,28,.84);backdrop-filter:blur(15px);
+ border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.08);
+ padding:12px 18px
+}
+.control-wrap{max-width:1180px;margin:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.search{flex:1;min-width:210px;background:#0d1b2d;border:1px solid rgba(255,255,255,.1);color:white;border-radius:12px;padding:11px 14px;outline:none}
+button,.chip{border:1px solid rgba(255,255,255,.1);background:#0d1b2d;color:var(--text);border-radius:12px;padding:10px 13px;cursor:pointer;transition:.2s}
+button:hover,.chip:hover{transform:translateY(-1px);border-color:rgba(82,217,255,.5);background:#12243b}
+.decadebar{max-width:1180px;margin:20px auto 0;padding:0 18px;display:flex;gap:8px;overflow:auto;scrollbar-width:thin}
+.decadebar .chip{white-space:nowrap;font-size:.84rem}
+main{max-width:1180px;margin:0 auto;padding:25px 18px 90px}
+.intro-note{margin:18px 0 34px;padding:16px 18px;border-radius:16px;background:rgba(255,189,105,.08);border:1px solid rgba(255,189,105,.2);color:#ffd9aa;line-height:1.55}
+.timeline{position:relative}
+.timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(var(--cyan),var(--violet),var(--green));opacity:.55;transform:translateX(-1px)}
+.event{width:50%;padding:0 34px 30px;position:relative;opacity:0;transform:translateY(20px);transition:.6s ease}
+.event.show{opacity:1;transform:none}
+.event:nth-child(even){margin-left:50%}
+.event::after{content:"";position:absolute;top:29px;width:14px;height:14px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 6px #07111f,0 0 24px rgba(82,217,255,.8)}
+.event:nth-child(odd)::after{right:-7px}.event:nth-child(even)::after{left:-7px}
+.card{
+ background:linear-gradient(180deg,rgba(18,36,59,.95),rgba(13,27,45,.9));border:1px solid rgba(255,255,255,.09);
+ border-radius:20px;padding:19px;box-shadow:var(--shadow);cursor:pointer;position:relative;overflow:hidden;transition:.25s
+}
+.card::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--cyan),var(--violet))}
+.card:hover{transform:translateY(-4px) scale(1.01);border-color:rgba(82,217,255,.35)}
+.cardtop{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.date{font-weight:800;color:var(--cyan);font-size:.83rem;letter-spacing:.04em}
+.icon{font-size:1.8rem}
+.card h3{margin:8px 0 8px;font-size:1.16rem}
+.card p{margin:0;color:var(--muted);line-height:1.52;font-size:.92rem}
+.cat{display:inline-block;margin-top:13px;font-size:.72rem;border-radius:999px;padding:5px 9px;background:rgba(155,123,255,.12);color:#cbbfff;border:1px solid rgba(155,123,255,.18)}
+.future .card{border-color:rgba(255,189,105,.25)}
+.future .date{color:var(--orange)}
+.future .card::before{background:linear-gradient(var(--orange),var(--red))}
+.future::after{background:var(--orange);box-shadow:0 0 0 6px #07111f,0 0 24px rgba(255,189,105,.8)}
+.empty{text-align:center;color:var(--muted);padding:60px 20px}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:35px 18px 55px;color:var(--muted)}
+footer .inner{max-width:1180px;margin:auto;line-height:1.6}
+.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.source{background:#0d1b2d;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.08);font-size:.82rem}
+.source a{color:#9fe8ff}
+.modal{position:fixed;inset:0;background:rgba(2,7,13,.75);backdrop-filter:blur(8px);z-index:50;display:none;place-items:center;padding:18px}
+.modal.open{display:grid}
+.modalbox{max-width:620px;width:100%;background:linear-gradient(180deg,#132941,#0b1828);border:1px solid rgba(255,255,255,.11);border-radius:24px;padding:26px;box-shadow:0 30px 100px rgba(0,0,0,.55);animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.close{float:right;font-size:1.2rem}
+.modal-icon{font-size:3rem}.modal-date{color:var(--cyan);font-weight:800;margin-top:10px}.modal h2{font-size:1.8rem;margin:7px 0 12px}.modal p{color:#c2d0df;line-height:1.7}
+.importance{padding:14px;border-radius:14px;background:rgba(82,217,255,.07);border:1px solid rgba(82,217,255,.18);margin-top:16px}
+.progress{height:3px;background:rgba(255,255,255,.07);position:fixed;top:0;left:0;right:0;z-index:100}
+.progress > div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+@media(max-width:760px){
+ .timeline::before{left:13px}.event,.event:nth-child(even){width:100%;margin-left:0;padding:0 0 24px 38px}
+ .event:nth-child(odd)::after,.event:nth-child(even)::after{left:6px;right:auto}
+ .hero{min-height:75vh}.controls{position:relative}
+}
+</style>
+</head>
+<body>
+<div class="progress"><div id="progressBar"></div></div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="badge">📱 Línea del tiempo interactiva</div>
+    <h1><span class="grad">Evolución de los dispositivos móviles</span><br>1950–2028</h1>
+    <p>De los primeros sistemas de radiotelefonía y la miniaturización electrónica a los smartphones, 5G, inteligencia artificial, satélites y las tendencias que podrían definir el futuro.</p>
+    <div class="stats">
+      <div class="stat"><strong id="countHero">100</strong><span>acontecimientos</span></div>
+      <div class="stat"><strong>79</strong><span>años recorridos</span></div>
+      <div class="stat"><strong>1950 → 2028</strong><span>evolución tecnológica</span></div>
+    </div>
+    <div class="scrollhint">Desliza para explorar ↓</div>
+  </div>
+</section>
+
+<div class="controls">
+ <div class="control-wrap">
+   <input id="search" class="search" placeholder="🔎 Buscar: iPhone, 5G, Nokia, IA..." aria-label="Buscar eventos">
+   <button id="soundBtn">🔊 Sonido: activado</button>
+   <button id="randomBtn">🎲 Evento aleatorio</button>
+ </div>
+</div>
+
+<div class="decadebar" id="decadebar"></div>
+
+<main>
+ <div class="intro-note"><strong>Nota académica:</strong> cuando un acontecimiento no posee un “día de invención” único, la fecha mostrada corresponde a su presentación, lanzamiento, entrada en servicio o hito público más representativo. Los elementos de 2027–2028 están identificados expresamente como <strong>proyecciones</strong>, no como hechos ya ocurridos.</div>
+ <div id="timeline" class="timeline"></div>
+ <div id="empty" class="empty" hidden>No hay acontecimientos que coincidan con la búsqueda.</div>
+</main>
+
+<footer>
+ <div class="inner">
+   <strong>Fuentes generales de consulta</strong>
+   <div class="sources">
+     <div class="source">Motorola Solutions — historia del desarrollo del teléfono celular<br><a href="https://www.motorolasolutions.com/en_us/about/history/explore-motorola-heritage/cell-phone-development.html" target="_blank">motorolasolutions.com</a></div>
+     <div class="source">IEEE Communications Society — aniversario de la primera llamada móvil<br><a href="https://www.comsoc.org/publications/ctn/happy-anniversary-mobile-phone" target="_blank">comsoc.org</a></div>
+     <div class="source">NTT DOCOMO — historia de redes móviles, i-mode, 3G y LTE<br><a href="https://www.docomo.ne.jp/english/corporate/about/outline/history/index.html" target="_blank">docomo.ne.jp</a></div>
+     <div class="source">Ericsson — historia de las primeras redes de telefonía móvil<br><a href="https://www.ericsson.com/en/about-us/history/changing-the-world/small-steps-great-advances/first-networks" target="_blank">ericsson.com</a></div>
+     <div class="source">Smithsonian Magazine — antecedentes del servicio de telefonía móvil<br><a href="https://www.smithsonianmag.com/innovation/first-mobile-phone-call-was-made-75-years-ago-180978003/" target="_blank">smithsonianmag.com</a></div>
+   </div>
+   <p style="margin-top:18px">Proyecto académico · Evolución de los dispositivos móviles · 1950–2028</p>
+ </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+ <div class="modalbox">
+   <button class="close" id="closeModal">✕</button>
+   <div class="modal-icon" id="mIcon"></div>
+   <div class="modal-date" id="mDate"></div>
+   <h2 id="mTitle"></h2>
+   <p id="mDesc"></p>
+   <div class="importance"><strong>¿Por qué es importante?</strong><br><span id="mImportance"></span></div>
+ </div>
+</div>
+
+<script>
+const events = [{"date": "1951-11-10", "year": "1951", "title": "Marcación directa a distancia", "desc": "AT&T introduce Direct Distance Dialing en EE. UU., un paso hacia redes telefónicas más automatizadas.", "cat": "Redes", "icon": "☎️"}, {"date": "1954-01-01", "year": "1954", "title": "Transistor de silicio comercial", "desc": "Los transistores de silicio mejoran fiabilidad y temperatura de operación, esenciales para futuros dispositivos portátiles.", "cat": "Fundamentos", "icon": "🔬"}, {"date": "1955-04-25", "year": "1955", "title": "Red móvil automática MTA", "desc": "Suecia inaugura MTA, uno de los primeros sistemas móviles automáticos para automóviles.", "cat": "Redes", "icon": "🚗"}, {"date": "1957-04-09", "year": "1957", "title": "Radioteléfono portátil de Kupriyanovich", "desc": "Leonid Kupriyanovich presenta un radioteléfono portátil experimental en la URSS.", "cat": "Dispositivos", "icon": "📞"}, {"date": "1958-09-12", "year": "1958", "title": "Circuito integrado", "desc": "Jack Kilby demuestra un circuito integrado funcional, base de la miniaturización posterior de teléfonos móviles.", "cat": "Fundamentos", "icon": "🧩"}, {"date": "1959-01-01", "year": "1959", "title": "MOSFET", "desc": "Mohamed Atalla y Dawon Kahng desarrollan el MOSFET, tecnología central de los chips modernos.", "cat": "Fundamentos", "icon": "⚙️"}, {"date": "1962-07-10", "year": "1962", "title": "Telstar 1", "desc": "El satélite Telstar 1 es lanzado y demuestra comunicaciones transatlánticas por satélite.", "cat": "Redes", "icon": "🛰️"}, {"date": "1964-01-01", "year": "1964", "title": "IMTS", "desc": "AT&T introduce Improved Mobile Telephone Service, con más canales y marcación mejorada para teléfonos de automóvil.", "cat": "Redes", "icon": "🚘"}, {"date": "1967-01-01", "year": "1967", "title": "Concepto celular toma forma", "desc": "Ingenieros refinan la división geográfica en celdas y el cambio de estación base durante una llamada.", "cat": "Redes", "icon": "🗼"}, {"date": "1968-01-01", "year": "1968", "title": "FCC estudia espectro celular", "desc": "Estados Unidos avanza en la asignación de frecuencias específicas para futuros sistemas celulares.", "cat": "Redes", "icon": "📶"}, {"date": "1969-07-20", "year": "1969", "title": "Comunicaciones móviles en la Luna", "desc": "La misión Apollo 11 muestra el potencial de comunicaciones inalámbricas compactas y confiables.", "cat": "Fundamentos", "icon": "🌕"}, {"date": "1970-01-01", "year": "1970", "title": "Espectro para radio móvil", "desc": "La FCC reserva más espectro para comunicaciones móviles terrestres, facilitando el desarrollo celular.", "cat": "Redes", "icon": "📡"}, {"date": "1971-06-30", "year": "1971", "title": "Red ARP en Finlandia", "desc": "Finlandia pone en servicio ARP, una red móvil para automóviles que anticipa sistemas celulares posteriores.", "cat": "Redes", "icon": "🚙"}, {"date": "1972-01-01", "year": "1972", "title": "Datos móviles vehiculares", "desc": "Sistemas como Motorola MODAT permiten transmitir datos digitales desde vehículos a centros de despacho.", "cat": "Datos", "icon": "💻"}, {"date": "1973-04-03", "year": "1973", "title": "Primera llamada desde un móvil de mano", "desc": "Martin Cooper, de Motorola, realiza en Nueva York una llamada pública con un prototipo DynaTAC portátil.", "cat": "Hito", "icon": "📱"}, {"date": "1976-01-01", "year": "1976", "title": "Redes celulares experimentales", "desc": "Las pruebas urbanas demuestran la reutilización de frecuencias mediante celdas.", "cat": "Redes", "icon": "📶"}, {"date": "1977-01-01", "year": "1977", "title": "Licencias para pruebas celulares", "desc": "La FCC autoriza pruebas celulares a gran escala en áreas estadounidenses.", "cat": "Redes", "icon": "📡"}, {"date": "1978-12-01", "year": "1978", "title": "Prueba AMPS en Chicago", "desc": "Bell System realiza pruebas públicas de Advanced Mobile Phone System en Chicago.", "cat": "Redes", "icon": "🏙️"}, {"date": "1979-12-03", "year": "1979", "title": "Primera red celular comercial automática", "desc": "NTT inicia en Japón una red celular comercial automatizada, antecedente directo de 1G.", "cat": "1G", "icon": "🇯🇵"}, {"date": "1980-01-01", "year": "1980", "title": "Expansión de 1G", "desc": "La telefonía celular analógica comienza a prepararse para despliegues comerciales en distintos países.", "cat": "1G", "icon": "1️⃣"}, {"date": "1981-10-01", "year": "1981", "title": "NMT entra en servicio", "desc": "Nordic Mobile Telephone inicia servicio comercial y facilita roaming entre países nórdicos.", "cat": "1G", "icon": "🌐"}, {"date": "1982-01-01", "year": "1982", "title": "GSM comienza a gestarse", "desc": "Europa crea un grupo para desarrollar un estándar paneuropeo de telefonía móvil digital.", "cat": "2G", "icon": "🇪🇺"}, {"date": "1983-09-21", "year": "1983", "title": "Motorola DynaTAC 8000X aprobado", "desc": "La FCC aprueba el DynaTAC 8000X, primer teléfono celular portátil comercial de Motorola.", "cat": "Dispositivos", "icon": "🧱"}, {"date": "1984-01-01", "year": "1984", "title": "Telefonía celular comercial crece", "desc": "Los primeros servicios 1G atraen usuarios empresariales pese al alto precio de los equipos.", "cat": "1G", "icon": "📞"}, {"date": "1985-01-01", "year": "1985", "title": "Primeras llamadas móviles en Reino Unido", "desc": "Las redes celulares comerciales británicas impulsan la adopción europea de teléfonos móviles.", "cat": "1G", "icon": "🇬🇧"}, {"date": "1986-01-01", "year": "1986", "title": "Teléfonos móviles más transportables", "desc": "Los fabricantes reducen gradualmente peso y tamaño respecto de los primeros 'ladrillos'.", "cat": "Dispositivos", "icon": "📱"}, {"date": "1987-09-07", "year": "1987", "title": "Especificaciones GSM acordadas", "desc": "Los operadores europeos firman un memorando para desplegar GSM, base de la futura telefonía 2G.", "cat": "2G", "icon": "🤝"}, {"date": "1988-01-01", "year": "1988", "title": "TDMA y digitalización", "desc": "La industria acelera el desarrollo de tecnologías digitales para aumentar capacidad y seguridad.", "cat": "2G", "icon": "🔢"}, {"date": "1989-04-25", "year": "1989", "title": "Motorola MicroTAC", "desc": "Motorola presenta MicroTAC, uno de los primeros móviles realmente compactos con diseño abatible.", "cat": "Dispositivos", "icon": "📱"}, {"date": "1990-01-01", "year": "1990", "title": "Transición hacia redes digitales", "desc": "Operadores preparan redes de segunda generación para voz digital y mayor capacidad.", "cat": "2G", "icon": "📶"}, {"date": "1991-07-01", "year": "1991", "title": "Primera llamada GSM comercial", "desc": "Radiolinja realiza en Finlandia una de las primeras llamadas comerciales GSM del mundo.", "cat": "2G", "icon": "2️⃣"}, {"date": "1992-12-03", "year": "1992", "title": "Primer SMS", "desc": "Neil Papworth envía el mensaje 'Merry Christmas', considerado el primer SMS de la historia.", "cat": "Mensajería", "icon": "💬"}, {"date": "1993-08-16", "year": "1993", "title": "IBM Simon anunciado", "desc": "IBM presenta Simon Personal Communicator, combinando teléfono, agenda, fax y pantalla táctil.", "cat": "Smartphone", "icon": "📲"}, {"date": "1994-08-16", "year": "1994", "title": "IBM Simon sale a la venta", "desc": "Simon llega al mercado y suele considerarse uno de los primeros smartphones.", "cat": "Smartphone", "icon": "🖥️"}, {"date": "1995-01-01", "year": "1995", "title": "SMS comienza a popularizarse", "desc": "Los operadores amplían compatibilidad y disponibilidad de mensajes de texto.", "cat": "Mensajería", "icon": "✉️"}, {"date": "1996-08-15", "year": "1996", "title": "Nokia 9000 Communicator", "desc": "Nokia lanza un comunicador con teclado, correo electrónico y funciones de oficina.", "cat": "Smartphone", "icon": "⌨️"}, {"date": "1997-01-06", "year": "1997", "title": "Nokia 6110", "desc": "El Nokia 6110 populariza interfaces móviles más amigables e incluye el juego Snake.", "cat": "Dispositivos", "icon": "🐍"}, {"date": "1998-01-01", "year": "1998", "title": "Móviles superan nuevas fronteras de adopción", "desc": "El crecimiento de GSM convierte al teléfono móvil en un producto de consumo masivo.", "cat": "2G", "icon": "🌍"}, {"date": "1999-02-22", "year": "1999", "title": "i-mode", "desc": "NTT DoCoMo lanza i-mode en Japón, una plataforma de Internet móvil comercial de enorme influencia.", "cat": "Internet móvil", "icon": "🌐"}, {"date": "2000-11-01", "year": "2000", "title": "Sharp J-SH04 con cámara", "desc": "En Japón aparece uno de los primeros teléfonos comerciales con cámara integrada y envío de imágenes.", "cat": "Cámara", "icon": "📷"}, {"date": "2001-10-01", "year": "2001", "title": "3G FOMA", "desc": "NTT DoCoMo lanza comercialmente FOMA, uno de los primeros servicios 3G W-CDMA.", "cat": "3G", "icon": "3️⃣"}, {"date": "2002-01-01", "year": "2002", "title": "Cámaras móviles se expanden", "desc": "Los teléfonos con cámara empiezan a extenderse fuera de Japón y cambian la fotografía cotidiana.", "cat": "Cámara", "icon": "📸"}, {"date": "2003-10-01", "year": "2003", "title": "BlackBerry 7230", "desc": "BlackBerry combina correo móvil, teclado QWERTY y pantalla a color, consolidándose en el ámbito profesional.", "cat": "Smartphone", "icon": "📧"}, {"date": "2004-07-01", "year": "2004", "title": "Motorola RAZR V3", "desc": "El ultradelgado RAZR V3 convierte el diseño del teléfono móvil en un fenómeno de moda global.", "cat": "Dispositivos", "icon": "✨"}, {"date": "2005-11-14", "year": "2005", "title": "Nokia N70", "desc": "Nokia impulsa los 'multimedia computers' con cámara, 3G, música y aplicaciones Symbian.", "cat": "Smartphone", "icon": "🎵"}, {"date": "2006-01-01", "year": "2006", "title": "3G se vuelve común", "desc": "Videollamadas, navegación web y multimedia móvil ganan presencia en teléfonos de gama alta.", "cat": "3G", "icon": "📡"}, {"date": "2007-01-09", "year": "2007", "title": "Apple presenta el iPhone", "desc": "Steve Jobs presenta el iPhone con pantalla multitáctil, navegador completo y una interfaz centrada en aplicaciones.", "cat": "Smartphone", "icon": "🍎"}, {"date": "2007-06-29", "year": "2007", "title": "Primer iPhone a la venta", "desc": "El iPhone llega a tiendas en Estados Unidos y redefine la experiencia del teléfono inteligente.", "cat": "Smartphone", "icon": "📱"}, {"date": "2008-07-10", "year": "2008", "title": "App Store", "desc": "Apple abre App Store y transforma el móvil en una plataforma de software de terceros.", "cat": "Apps", "icon": "🛍️"}, {"date": "2008-09-23", "year": "2008", "title": "Android 1.0", "desc": "Google lanza Android 1.0 junto con el ecosistema inicial de aplicaciones y servicios móviles.", "cat": "Android", "icon": "🤖"}, {"date": "2008-10-22", "year": "2008", "title": "HTC Dream / T-Mobile G1", "desc": "Sale a la venta el primer teléfono comercial con Android.", "cat": "Android", "icon": "📲"}, {"date": "2009-12-14", "year": "2009", "title": "LTE comercial", "desc": "TeliaSonera inaugura servicios comerciales LTE en Estocolmo y Oslo.", "cat": "4G", "icon": "4️⃣"}, {"date": "2010-01-05", "year": "2010", "title": "Google Nexus One", "desc": "Google presenta Nexus One como referencia para la experiencia Android.", "cat": "Android", "icon": "🤖"}, {"date": "2010-06-24", "year": "2010", "title": "iPhone 4", "desc": "Apple lanza iPhone 4 con pantalla Retina, cámara frontal y videollamadas FaceTime.", "cat": "Smartphone", "icon": "📱"}, {"date": "2011-10-04", "year": "2011", "title": "Siri en iPhone 4S", "desc": "Apple presenta iPhone 4S con Siri, popularizando asistentes de voz integrados en smartphones.", "cat": "IA móvil", "icon": "🗣️"}, {"date": "2012-05-29", "year": "2012", "title": "Samsung Galaxy S III", "desc": "Samsung refuerza la competencia Android con una pantalla grande y funciones inteligentes.", "cat": "Android", "icon": "🌌"}, {"date": "2012-09-21", "year": "2012", "title": "iPhone 5 y LTE", "desc": "El iPhone incorpora LTE, acelerando la adopción de redes 4G en smartphones de consumo.", "cat": "4G", "icon": "⚡"}, {"date": "2013-09-20", "year": "2013", "title": "Touch ID", "desc": "El iPhone 5s llega con lector de huellas Touch ID, popularizando biometría en teléfonos.", "cat": "Biometría", "icon": "🫆"}, {"date": "2014-09-19", "year": "2014", "title": "Pantallas grandes se consolidan", "desc": "iPhone 6 y 6 Plus reflejan la transición general hacia smartphones de mayor tamaño.", "cat": "Diseño", "icon": "📱"}, {"date": "2015-03-01", "year": "2015", "title": "Galaxy S6 Edge", "desc": "Samsung populariza pantallas curvas en los bordes como elemento distintivo del diseño móvil.", "cat": "Diseño", "icon": "🌊"}, {"date": "2016-07-06", "year": "2016", "title": "Pokémon GO", "desc": "El juego demuestra a escala global el potencial de realidad aumentada, GPS y cámara en smartphones.", "cat": "Apps", "icon": "🕹️"}, {"date": "2016-09-16", "year": "2016", "title": "iPhone 7 elimina conector de 3.5 mm", "desc": "Apple impulsa el cambio hacia audio inalámbrico y accesorios Bluetooth.", "cat": "Diseño", "icon": "🎧"}, {"date": "2017-09-12", "year": "2017", "title": "iPhone X y Face ID", "desc": "Apple presenta iPhone X con pantalla casi sin bordes, OLED y reconocimiento facial Face ID.", "cat": "Biometría", "icon": "🙂"}, {"date": "2018-10-16", "year": "2018", "title": "Huawei Mate 20 Pro", "desc": "Los smartphones incorporan múltiples cámaras y procesamiento mediante IA como funciones centrales.", "cat": "IA móvil", "icon": "🧠"}, {"date": "2019-04-03", "year": "2019", "title": "5G comercial en Corea del Sur", "desc": "Corea del Sur activa redes 5G comerciales a escala nacional, iniciando una nueva generación móvil.", "cat": "5G", "icon": "5️⃣"}, {"date": "2019-09-06", "year": "2019", "title": "Samsung Galaxy Fold", "desc": "Samsung comercializa un smartphone plegable de gran escala, abriendo una nueva categoría de diseño.", "cat": "Plegables", "icon": "📖"}, {"date": "2020-10-23", "year": "2020", "title": "iPhone 12 con 5G", "desc": "Apple incorpora 5G a su línea iPhone, acelerando la adopción masiva de la nueva red.", "cat": "5G", "icon": "📶"}, {"date": "2021-01-14", "year": "2021", "title": "Galaxy S21 Ultra", "desc": "Samsung consolida cámaras de alta resolución, zoom avanzado y procesamiento computacional móvil.", "cat": "Cámara", "icon": "🔭"}, {"date": "2021-09-24", "year": "2021", "title": "Pantallas de 120 Hz en iPhone Pro", "desc": "Los iPhone 13 Pro incorporan ProMotion, reflejando la llegada de altas tasas de refresco al mercado premium.", "cat": "Pantalla", "icon": "🖼️"}, {"date": "2022-09-07", "year": "2022", "title": "SOS de emergencia vía satélite", "desc": "Apple anuncia comunicación de emergencia por satélite en iPhone 14, extendiendo conectividad fuera de cobertura celular.", "cat": "Satélite", "icon": "🛰️"}, {"date": "2022-09-09", "year": "2022", "title": "Huawei Mate 50 y mensajería satelital", "desc": "Huawei anuncia funciones de comunicación satelital en su serie Mate 50 para ciertos escenarios.", "cat": "Satélite", "icon": "🌌"}, {"date": "2023-02-01", "year": "2023", "title": "Galaxy S23 Ultra", "desc": "La fotografía computacional y sensores de muy alta resolución se vuelven protagonistas de los smartphones insignia.", "cat": "Cámara", "icon": "📷"}, {"date": "2023-05-10", "year": "2023", "title": "Google Pixel Fold", "desc": "Google entra al mercado de teléfonos plegables con Pixel Fold.", "cat": "Plegables", "icon": "📖"}, {"date": "2023-09-22", "year": "2023", "title": "iPhone 15 adopta USB-C", "desc": "Apple sustituye Lightning por USB-C en el iPhone, alineándose con un conector ampliamente estandarizado.", "cat": "Conectividad", "icon": "🔌"}, {"date": "2023-10-04", "year": "2023", "title": "Pixel 8 y funciones de IA", "desc": "Google presenta Pixel 8 con mayor énfasis en IA para fotografía, llamadas y edición.", "cat": "IA móvil", "icon": "✨"}, {"date": "2024-01-17", "year": "2024", "title": "Galaxy AI", "desc": "Samsung presenta Galaxy S24 y Galaxy AI, llevando traducción, edición y asistencia generativa al smartphone.", "cat": "IA móvil", "icon": "🧠"}, {"date": "2024-05-14", "year": "2024", "title": "Gemini Nano en Android", "desc": "Google amplía funciones de IA generativa ejecutadas o integradas directamente en teléfonos Android.", "cat": "IA móvil", "icon": "🤖"}, {"date": "2024-06-10", "year": "2024", "title": "Apple Intelligence anunciado", "desc": "Apple presenta su sistema de IA personal para iPhone, iPad y Mac con integración profunda en el sistema.", "cat": "IA móvil", "icon": "🍎"}, {"date": "2024-09-09", "year": "2024", "title": "iPhone 16", "desc": "Apple presenta iPhone 16 con hardware orientado a funciones de inteligencia artificial y nuevo control de cámara.", "cat": "IA móvil", "icon": "📱"}, {"date": "2025-01-22", "year": "2025", "title": "Galaxy S25 y agentes de IA", "desc": "Samsung presenta Galaxy S25 con mayor integración de asistentes y acciones basadas en IA.", "cat": "IA móvil", "icon": "🤖"}, {"date": "2025-02-19", "year": "2025", "title": "iPhone 16e", "desc": "Apple amplía su familia iPhone 16 con un modelo de entrada compatible con su nueva generación de funciones inteligentes.", "cat": "Smartphone", "icon": "📱"}, {"date": "2025-03-02", "year": "2025", "title": "MWC 2025: IA como eje del móvil", "desc": "Fabricantes muestran dispositivos donde la IA pasa de ser una app a integrarse en tareas del sistema.", "cat": "IA móvil", "icon": "🌐"}, {"date": "2025-07-09", "year": "2025", "title": "Nuevos plegables Galaxy Z", "desc": "Samsung continúa refinando teléfonos plegables con diseños más delgados y funciones de IA.", "cat": "Plegables", "icon": "📖"}, {"date": "2025-08-20", "year": "2025", "title": "Pixel 10 y nueva generación de IA móvil", "desc": "Google impulsa una generación de teléfonos Pixel centrada en modelos de IA y asistencia contextual.", "cat": "IA móvil", "icon": "✨"}, {"date": "2026-01-01", "year": "2026", "title": "IA multimodal en smartphones", "desc": "Durante 2026 se consolida el uso de asistentes capaces de combinar texto, voz, imagen y contexto del dispositivo.", "cat": "Tendencia actual", "icon": "🧠"}, {"date": "2026-02-01", "year": "2026", "title": "Procesamiento de IA en el dispositivo", "desc": "Los NPU y aceleradores dedicados permiten ejecutar más tareas inteligentes localmente, con menor dependencia de la nube.", "cat": "Tendencia actual", "icon": "⚙️"}, {"date": "2026-03-01", "year": "2026", "title": "Conectividad satelital más accesible", "desc": "Más fabricantes y operadores integran opciones satelitales para mensajes y emergencias fuera de cobertura tradicional.", "cat": "Tendencia actual", "icon": "🛰️"}, {"date": "2026-04-01", "year": "2026", "title": "Plegables más delgados", "desc": "La competencia se centra en reducir grosor, peso y pliegue visible en smartphones plegables.", "cat": "Tendencia actual", "icon": "📖"}, {"date": "2026-05-01", "year": "2026", "title": "Baterías de mayor densidad", "desc": "Nuevas químicas y diseños permiten aumentar capacidad sin incrementar proporcionalmente el grosor del teléfono.", "cat": "Tendencia actual", "icon": "🔋"}, {"date": "2026-06-01", "year": "2026", "title": "Fotografía computacional generativa", "desc": "Los móviles usan IA no solo para capturar imágenes, sino para reconstruir, editar y organizar contenido.", "cat": "Tendencia actual", "icon": "📸"}, {"date": "2026-07-01", "year": "2026", "title": "El smartphone como agente personal", "desc": "Los asistentes comienzan a ejecutar cadenas de acciones entre aplicaciones con menos intervención manual.", "cat": "Tendencia actual", "icon": "🧑‍💻"}, {"date": "2026-08-01", "year": "2026", "title": "Privacidad y procesamiento local", "desc": "La ejecución local de modelos de IA gana importancia para reducir latencia y proteger datos personales.", "cat": "Tendencia actual", "icon": "🔐"}, {"date": "2027-01-01", "year": "2027", "title": "Proyección: 5G Advanced más extendido", "desc": "Se espera una expansión de funciones 5G Advanced, con mejoras de eficiencia, capacidad y latencia.", "cat": "Proyección", "icon": "🔮"}, {"date": "2027-04-01", "year": "2027", "title": "Proyección: agentes móviles más autónomos", "desc": "Los asistentes podrían gestionar reservas, mensajes y tareas complejas con supervisión del usuario.", "cat": "Proyección", "icon": "🔮"}, {"date": "2027-07-01", "year": "2027", "title": "Proyección: plegables más resistentes", "desc": "Se prevé que bisagras, pantallas flexibles y baterías mejoren durabilidad y reduzcan peso.", "cat": "Proyección", "icon": "🔮"}, {"date": "2027-10-01", "year": "2027", "title": "Proyección: más comunicación directa con satélites", "desc": "La conexión teléfono-satélite podría expandirse desde emergencias hacia mensajería y datos básicos.", "cat": "Proyección", "icon": "🔮"}, {"date": "2028-01-01", "year": "2028", "title": "Proyección: primeros pasos hacia 6G comercial", "desc": "La investigación y estandarización de 6G avanzaría hacia pruebas precomerciales y nuevos casos de uso.", "cat": "Proyección", "icon": "🚀"}, {"date": "2028-04-01", "year": "2028", "title": "Proyección: IA personal persistente", "desc": "Los móviles podrían mantener asistentes con memoria contextual más profunda y procesamiento híbrido local/nube.", "cat": "Proyección", "icon": "🧠"}, {"date": "2028-07-01", "year": "2028", "title": "Proyección: nuevos formatos de dispositivo", "desc": "Plegables, enrollables y accesorios de realidad extendida podrían complementar al smartphone tradicional.", "cat": "Proyección", "icon": "🥽"}, {"date": "2028-10-01", "year": "2028", "title": "Proyección: integración móvil-espacial", "desc": "El teléfono podría funcionar como centro de identidad, comunicaciones e IA para gafas y dispositivos ambientales.", "cat": "Proyección", "icon": "🌐"}];
+
+const timeline = document.getElementById('timeline');
+const empty = document.getElementById('empty');
+const search = document.getElementById('search');
+const modal = document.getElementById('modal');
+const dateFmt = new Intl.DateTimeFormat('es-MX',{day:'2-digit',month:'long',year:'numeric',timeZone:'UTC'});
+let soundOn = true;
+let audioCtx = null;
+
+function getAudioCtx(){
+  if(!audioCtx){
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if(audioCtx.state === 'suspended'){
+    audioCtx.resume();
+  }
+  return audioCtx;
+}
+
+document.addEventListener('pointerdown', ()=>{ if(soundOn) getAudioCtx(); }, {once:true});
+
+function importance(e){
+ const map={
+  "Fundamentos":"Sentó bases electrónicas necesarias para hacer los dispositivos más pequeños, eficientes y portátiles.",
+  "Redes":"Mejoró la infraestructura que permite mantener comunicaciones mientras el usuario se desplaza.",
+  "1G":"Impulsó la primera generación de telefonía celular analógica comercial.",
+  "2G":"La digitalización aumentó capacidad y permitió nuevos servicios como los mensajes de texto.",
+  "3G":"Convirtió el acceso a datos móviles e Internet en una función cotidiana del teléfono.",
+  "4G":"Hizo posible una experiencia de Internet móvil mucho más rápida, apta para video y aplicaciones intensivas.",
+  "5G":"Aumentó velocidad, capacidad y redujo latencia, preparando nuevos servicios conectados.",
+  "Smartphone":"Acercó el teléfono al concepto de computadora personal de bolsillo.",
+  "Android":"Expandió el ecosistema abierto de smartphones y aplicaciones a numerosos fabricantes.",
+  "Apps":"Transformó el teléfono en una plataforma adaptable mediante software descargable.",
+  "Mensajería":"Cambió la forma de comunicarnos al permitir mensajes breves, rápidos y asincrónicos.",
+  "Cámara":"Convirtió el móvil en la cámara cotidiana de millones de personas.",
+  "Biometría":"Hizo más práctica la autenticación y reforzó la seguridad de acceso al dispositivo.",
+  "IA móvil":"Integra capacidades inteligentes directamente en tareas diarias del dispositivo.",
+  "Plegables":"Explora nuevas formas físicas de combinar portabilidad con pantallas de mayor tamaño.",
+  "Satélite":"Extiende la comunicación móvil a zonas sin cobertura celular terrestre.",
+  "Proyección":"Representa una tendencia probable basada en la dirección tecnológica actual; todavía no debe considerarse un hecho histórico.",
+  "Tendencia actual":"Muestra cómo el smartphone actual evoluciona hacia mayor autonomía, conectividad y procesamiento inteligente.",
+  "Dispositivos":"Representó un avance importante en diseño, tamaño o experiencia de uso.",
+  "Datos":"Demostró que los sistemas móviles podían transportar información además de voz.",
+  "Internet móvil":"Acercó servicios de Internet al usuario desde un dispositivo móvil.",
+  "Diseño":"Modificó la forma física y la experiencia cotidiana de los teléfonos.",
+  "Pantalla":"Mejoró la fluidez y calidad visual de la interacción móvil.",
+  "Conectividad":"Facilitó la interoperabilidad del teléfono con otros dispositivos y estándares.",
+  "Hito":"Marcó un punto decisivo en la transición hacia la telefonía móvil personal.",
+ };
+ return map[e.cat] || "Contribuyó a la evolución de los dispositivos móviles y a su integración en la vida cotidiana.";
+}
+
+function beep(freq=520,dur=.14){
+ if(!soundOn) return;
+ try{
+  const ctx = getAudioCtx();
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(freq, ctx.currentTime);
+  o.frequency.exponentialRampToValueAtTime(freq * 1.15, ctx.currentTime + dur);
+  g.gain.setValueAtTime(0.12, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+  o.connect(g);
+  g.connect(ctx.destination);
+  o.start(ctx.currentTime);
+  o.stop(ctx.currentTime + dur);
+ }catch(e){
+  console.warn('No se pudo reproducir el sonido:', e);
+ }
+}
+
+function cardHTML(e,idx){
+ const future = e.cat==="Proyección" ? " future":"";
+ return `<article class="event${future}" data-year="${e.year}" data-index="${idx}">
+   <div class="card" tabindex="0">
+    <div class="cardtop"><span class="date">${dateFmt.format(new Date(e.date+"T00:00:00Z"))}</span><span class="icon">${e.icon}</span></div>
+    <h3>${e.title}</h3>
+    <p>${e.desc}</p>
+    <span class="cat">${e.cat}</span>
+   </div>
+ </article>`;
+}
+
+function render(list=events){
+ timeline.innerHTML = list.map(e=>cardHTML(e,events.indexOf(e))).join("");
+ empty.hidden = list.length>0;
+ bindCards();
+ requestAnimationFrame(observe);
+}
+
+function bindCards(){
+ document.querySelectorAll('.event').forEach(el=>{
+  const open=()=>{
+   const e=events[+el.dataset.index];
+   beep(e.cat==="Proyección"?410:560);
+   document.getElementById('mIcon').textContent=e.icon;
+   document.getElementById('mDate').textContent=dateFmt.format(new Date(e.date+"T00:00:00Z"))+" · "+e.cat;
+   document.getElementById('mTitle').textContent=e.title;
+   document.getElementById('mDesc').textContent=e.desc;
+   document.getElementById('mImportance').textContent=importance(e);
+   modal.classList.add('open');
+  };
+  el.querySelector('.card').addEventListener('click',open);
+  el.querySelector('.card').addEventListener('keydown',ev=>{if(ev.key==='Enter')open()});
+ });
+}
+
+function observe(){
+ const io=new IntersectionObserver(entries=>entries.forEach(x=>{if(x.isIntersecting)x.target.classList.add('show')}),{threshold:.08});
+ document.querySelectorAll('.event').forEach(x=>io.observe(x));
+}
+
+const decades=["Todos","1950s","1960s","1970s","1980s","1990s","2000s","2010s","2020s"];
+document.getElementById('decadebar').innerHTML=decades.map(d=>`<button class="chip">${d}</button>`).join("");
+document.querySelectorAll('#decadebar .chip').forEach(btn=>btn.onclick=()=>{
+ beep(460);
+ const t=btn.textContent;
+ if(t==="Todos"){search.value="";render(events);scrollTo({top:document.querySelector('main').offsetTop-70,behavior:'smooth'});return;}
+ const start=parseInt(t); const filtered=events.filter(e=>+e.year>=start && +e.year<start+10);
+ render(filtered);scrollTo({top:document.querySelector('main').offsetTop-70,behavior:'smooth'});
+});
+
+search.addEventListener('input',()=>{
+ const q=search.value.toLowerCase().trim();
+ render(events.filter(e=>(e.year+" "+e.title+" "+e.desc+" "+e.cat).toLowerCase().includes(q)));
+});
+
+document.getElementById('soundBtn').onclick=e=>{
+ soundOn=!soundOn;
+ e.currentTarget.textContent=soundOn?"🔊 Sonido: activado":"🔇 Sonido: desactivado";
+ if(soundOn){
+   getAudioCtx();
+   beep(700,.2);
+ }
+};
+document.getElementById('randomBtn').onclick=()=>{
+ const e=events[Math.floor(Math.random()*events.length)];
+ search.value=e.title;render([e]);beep(620);
+ setTimeout(()=>document.querySelector('.card')?.click(),180);
+};
+document.getElementById('closeModal').onclick=()=>modal.classList.remove('open');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+window.addEventListener('scroll',()=>{
+ const max=document.documentElement.scrollHeight-innerHeight;
+ document.getElementById('progressBar').style.width=((scrollY/max)*100)+"%";
+});
+render();
+</script>
+</body>
+</html>
